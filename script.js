@@ -156,9 +156,15 @@ function openAdminLogin() {
 function showToast(text) {
   const toast = byId('toast');
   toast.textContent = text;
+  const isError = /(?:ขัดข้อง|ผิดพลาด|ไม่ได้|ไม่สำเร็จ|กรุณา|ล้มเหลว)/u.test(text);
+  toast.classList.toggle('is-error', isError);
   toast.classList.add('show');
+  toast.setAttribute('aria-live', isError ? 'assertive' : 'polite');
   clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => toast.classList.remove('show'), 2800);
+  showToast.timer = setTimeout(() => {
+    toast.classList.remove('show');
+    toast.classList.remove('is-error');
+  }, 2800);
 }
 function updateThemeToggle(button) {
   const dark = document.documentElement.dataset.theme === 'dark';
@@ -4768,5 +4774,4 @@ bindEvents();
 setupAvatarPickers();
 renderLocationFilterOptions();
 start();
-
 
